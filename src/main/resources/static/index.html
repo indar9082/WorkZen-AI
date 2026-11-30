@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WorkZen AI</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<div id="app">
+  <section id="loginView" class="login-screen">
+    <div class="login-brand"><div class="brand-mark">W</div><div><b>WorkZen AI</b><small>Workforce, simplified.</small></div></div>
+    <div class="login-layout">
+      <div class="login-copy"><span class="eyebrow">YOUR WORKFORCE. YOUR VOICE.</span><h1>Work smarter.<br><em>Speak naturally.</em></h1><p>Manage attendance, wages, Kharcha and payments in one connected workspace.</p><div class="language-tags"><span>हिन्दी</span><span>मराठी</span><span>English</span></div></div>
+      <form id="loginForm" class="login-card"><h2>Welcome back</h2><p class="muted">Sign in to your WorkZen workspace</p><label>Email or mobile number</label><input id="login" required placeholder="Enter email or phone"><label>Password</label><input id="password" type="password" required placeholder="Enter password"><button class="btn primary full">Log in</button><button type="button" class="text-button" id="forgotBtn">Forgot password?</button><div class="demo-box"><b>Demo accounts</b><br>Contractor: contractor@workzen.demo<br>Supervisor: supervisor@workzen.demo<br>Labour: ramesh@workzen.demo<br>Password: Demo@123</div><p id="loginError" class="error"></p></form>
+      <form id="registerForm" class="login-card" hidden><h2>Create contractor account</h2><p class="muted">Register your business workspace</p>
+        <label>Full name</label><input id="regName" required minlength="2" maxlength="120" placeholder="Your full name">
+        <label>Email address</label><input id="regEmail" type="email" required placeholder="name@example.com">
+        <label>Mobile number</label><input id="regPhone" type="tel" inputmode="numeric" pattern="[0-9]{10,15}" required placeholder="10 to 15 digit phone number">
+        <label>Password</label><input id="regPassword" type="password" minlength="8" required placeholder="At least 8 characters">
+        <label>Confirm password</label><input id="regConfirmPassword" type="password" minlength="8" required placeholder="Re-enter password">
+        <button class="btn primary full">Create account</button>
+        <button type="button" class="text-button" id="showLoginBtn">Already registered? Log in</button>
+        <p id="registerError" class="error"></p>
+      </form>
+      <p class="muted" id="registerPrompt">New contractor? <button type="button" class="text-button" id="showRegisterBtn">Create an account</button></p>
+    </div>
+  </section>
+  <div id="shell" hidden>
+    <aside class="sidebar"><div class="side-brand"><div class="brand-mark">W</div><div><b>WorkZen</b><small>AI workforce</small></div></div><div class="workspace-label">WORKSPACE</div><nav id="navigation"></nav><div class="side-user"><div class="avatar" id="avatar">W</div><div class="user-meta"><b id="sideName"></b><small id="sideRole"></small></div><button id="logout" title="Log out">↗</button></div></aside>
+    <main class="main-area"><header class="topbar"><div><span class="eyebrow" id="pageEyebrow">WORKSPACE</span><h1 id="pageTitle">Overview</h1></div><div class="top-actions"><span class="today" id="todayLabel"></span><div class="avatar small-avatar" id="topAvatar">W</div></div></header>
+      <section id="pageContent"></section>
+    </main>
+  </div>
+  <div id="modal" class="modal" hidden><div class="modal-card"><button id="closeModal" class="close">×</button><div id="modalContent"></div></div></div><div id="toast" role="status"></div>
+</div><script src="/app.js"></script></body></html>
